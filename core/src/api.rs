@@ -86,8 +86,23 @@ impl Doc {
             "title_hint": edit::title_hint(v),
             "colors": colors,
             "selected": selected,
+            "uses": self.uses(v),
             "data": self.data_json(v, &d),
         })
+    }
+
+    /// Fields and measures the visual uses (ticks in the field list).
+    fn uses(&self, v: &Visual) -> Value {
+        let mut fields = vec![];
+        for t in &self.p.tables {
+            for c in &t.columns {
+                if edit::is_field_used(v, &FieldRef::new(&t.name, &c.name)) {
+                    fields.push(json!([t.name, c.name]));
+                }
+            }
+        }
+        let measures: Vec<&str> = self.p.measures.iter().filter(|m| edit::is_measure_used(v, m)).map(|m| m.name.as_str()).collect();
+        json!({ "fields": fields, "measures": measures })
     }
 
     fn data_json(&self, v: &Visual, d: &VisualData) -> Value {

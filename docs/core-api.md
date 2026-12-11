@@ -46,7 +46,7 @@ for undo/redo (the design: pages, visuals, measures, relationships, settings –
 | `slicer_toggle` / `slicer_clear` | `page, id, value, only?` | |
 
 A **render** is `{visual, title, title_hint, colors:[8 hex, rotated by the visual's colour], selected,
-data}` with `data = {labels, series:[{name, fmt, values, text}], headers, rows, numeric_cols, choices,
+uses:{fields:[[table,column]], measures:[names]}, data}` with `data = {labels, series:[{name, fmt, values, text}], headers, rows, numeric_cols, choices,
 error, total_rows, axis?:{min, max, ticks:[{value,label}]}, card?:{text,label}}`.
 
 ## Model

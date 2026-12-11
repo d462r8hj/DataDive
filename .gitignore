@@ -1,2 +1,4 @@
 target/
 shots/
+dist-mac/
+macos/.build/

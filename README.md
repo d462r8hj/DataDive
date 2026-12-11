@@ -10,7 +10,13 @@ Built with Rust and egui (eframe); Windows first, Linux and macOS use the same c
 - Save/open `.dive` project files; import the page layout of `.pbix` report files (layout only).
 - `datadive --screenshot out.png [--page N] [--view report|data|model] [--select N]` saves a picture of the window and exits.
 
-Build: `cargo build --release`
+| Platform | Front end | Build |
+|---|---|---|
+| macOS | SwiftUI + Swift Charts (`macos/`) | `bash macos/build.sh` → `dist-mac/DataDive.app`, `dist-mac/DataDive.dmg` |
+| all | egui (`src/`) | `cargo build --release` |
+
+The Mac app has the same test mode: `DataDive.app/Contents/MacOS/DataDive --screenshot out.png` with
+`DATADIVE_VIEW` (report, data, model, measure, fields), `DATADIVE_PAGE` and `DATADIVE_SELECT`.
 
 Structure: `core/` (`datadive-core`) holds the model, CSV import, formula engine, `.pbix` import, number
 formats and a JSON interface for the native front ends (`dd_call`, see `docs/core-api.md`); `src/` is
