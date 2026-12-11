@@ -2,7 +2,7 @@
 
 use crate::app::*;
 use crate::charts;
-use crate::engine::{self, Agg, Engine};
+use crate::engine::{Agg, Engine};
 use crate::model::*;
 use eframe::egui::{self, epaint, Align2, Color32, FontId, Pos2, Rect, RichText, Sense, Shape, Stroke, Vec2};
 
@@ -161,24 +161,7 @@ fn group(ui: &mut egui::Ui, c: &UiColors, caption: &str, add: impl FnOnce(&mut e
     ui.painter().line_segment([r.center_top(), r.center_bottom()], Stroke::new(1.0, c.line));
 }
 
-fn simple_agg(formula: &str) -> Option<(Agg, String, String)> {
-    match engine::parse(formula).ok()? {
-        engine::Expr::Agg { agg, table, col: Some(c) } if agg != Agg::CountRows => Some((agg, table, c)),
-        _ => None,
-    }
-}
-
-fn agg_label(a: Agg) -> &'static str {
-    match a {
-        Agg::Sum => "Sum of",
-        Agg::Avg => "Average of",
-        Agg::Min => "Min of",
-        Agg::Max => "Max of",
-        Agg::Count => "Count of",
-        Agg::DistinctCount => "Distinct count of",
-        Agg::CountRows => "Rows of",
-    }
-}
+use datadive_core::edit::{agg_label, simple_agg};
 
 enum Pick {
     Col(FieldRef, bool),

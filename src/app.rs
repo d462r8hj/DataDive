@@ -113,43 +113,7 @@ pub fn ui_colors(dark: bool) -> UiColors {
     }
 }
 
-pub fn quote(t: &str) -> String {
-    if t.chars().all(|c| c.is_alphanumeric() || c == '_') { t.to_string() } else { format!("'{t}'") }
-}
-
-pub fn value_from_column(f: &FieldRef, numeric: bool) -> ValueField {
-    if numeric {
-        ValueField { formula: format!("SUM({}[{}])", quote(&f.table), f.column), label: format!("Sum of {}", f.column), fmt: NumFmt::Auto }
-    } else {
-        ValueField {
-            formula: format!("DISTINCTCOUNT({}[{}])", quote(&f.table), f.column),
-            label: format!("Count of {}", f.column),
-            fmt: NumFmt::Auto,
-        }
-    }
-}
-
-pub fn value_from_measure(m: &Measure) -> ValueField {
-    ValueField { formula: format!("[{}]", m.name), label: m.name.clone(), fmt: m.fmt }
-}
-
-pub fn auto_title(v: &Visual) -> String {
-    if !v.title.is_empty() {
-        return v.title.clone();
-    }
-    match v.kind {
-        VisualKind::Card | VisualKind::TextBox | VisualKind::Table => String::new(),
-        VisualKind::Slicer => v.category.as_ref().map(|c| c.column.clone()).unwrap_or_default(),
-        _ => {
-            let vals: Vec<&str> = v.values.iter().map(|x| x.label.as_str()).collect();
-            let vals = vals.join(" and ");
-            match &v.category {
-                Some(c) if !vals.is_empty() => format!("{vals} by {}", c.column),
-                _ => vals,
-            }
-        }
-    }
-}
+pub use datadive_core::edit::{auto_title, quote, value_from_column, value_from_measure};
 
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>, args: Args) -> Self {
@@ -376,54 +340,17 @@ impl App {
     }
 
     pub fn is_field_used(&self, v: &Visual, f: &FieldRef) -> bool {
-        v.category.as_ref() == Some(f) || v.columns.contains(f) || {
-            let sum = format!("[{}]", f.column);
-            let q = format!("({}[{}])", quote(&f.table), f.column);
-            v.values.iter().any(|x| x.formula.contains(&q) && !sum.is_empty())
-        }
+        datadive_core::edit::is_field_used(v, f)
     }
 
     /// Click on a column in the field list: add it to (or take it from) the selected visual.
     pub fn toggle_column(&mut self, f: FieldRef) {
-        let numeric = self.p.table(&f.table).and_then(|t| t.col(&f.column)).map(|c| c.is_num()).unwrap_or(false);
+        let numeric = datadive_core::edit::is_numeric(&self.p, &f);
         if self.sel_visual().is_none() {
             self.add_visual(VisualKind::ColumnChart);
         }
-        let used = self.sel_visual().map(|v| self.is_field_used(v, &f)).unwrap_or(false);
-        let vf = value_from_column(&f, numeric);
-        let Some(v) = self.sel_visual_mut() else { return };
-        match v.kind {
-            VisualKind::TextBox => {}
-            VisualKind::Slicer => v.category = if used { None } else { Some(f) },
-            VisualKind::Card => {
-                v.values = if used { vec![] } else { vec![vf] };
-            }
-            VisualKind::Table => {
-                if numeric {
-                    if let Some(i) = v.values.iter().position(|x| x.formula == vf.formula) {
-                        v.values.remove(i);
-                    } else {
-                        v.values.push(vf);
-                    }
-                } else if let Some(i) = v.columns.iter().position(|c| *c == f) {
-                    v.columns.remove(i);
-                } else {
-                    v.columns.push(f);
-                }
-            }
-            _ => {
-                if numeric {
-                    if let Some(i) = v.values.iter().position(|x| x.formula == vf.formula) {
-                        v.values.remove(i);
-                    } else {
-                        v.values.push(vf);
-                    }
-                } else if used {
-                    v.category = None;
-                } else {
-                    v.category = Some(f);
-                }
-            }
+        if let Some(v) = self.sel_visual_mut() {
+            datadive_core::edit::toggle_column(v, f, numeric);
         }
     }
 
@@ -431,51 +358,9 @@ impl App {
         if self.sel_visual().is_none() {
             self.add_visual(VisualKind::Card);
         }
-        let vf = value_from_measure(m);
-        let Some(v) = self.sel_visual_mut() else { return };
-        match v.kind {
-            VisualKind::Card => {
-                v.values = if v.values.first().map(|x| x.formula == vf.formula).unwrap_or(false) { vec![] } else { vec![vf] };
-            }
-            VisualKind::TextBox | VisualKind::Slicer => {}
-            _ => {
-                if let Some(i) = v.values.iter().position(|x| x.formula == vf.formula) {
-                    v.values.remove(i);
-                } else {
-                    v.values.push(vf);
-                }
-            }
+        if let Some(v) = self.sel_visual_mut() {
+            datadive_core::edit::toggle_measure(v, m);
         }
-    }
-
-    pub fn auto_relationships(&mut self, new_table: &str) {
-        let Some(nt) = self.p.table(new_table).cloned() else { return };
-        let mut add: Vec<Relationship> = vec![];
-        for other in self.p.tables.iter().filter(|t| t.name != new_table) {
-            for nc in &nt.columns {
-                let Some(oc) = other.col(&nc.name) else { continue };
-                if nc.is_num() != oc.is_num() {
-                    continue;
-                }
-                let uniq = |c: &Column| {
-                    let s: std::collections::HashSet<String> = (0..c.len()).map(|r| c.key(r)).collect();
-                    s.len() == c.len() && c.len() > 0
-                };
-                let (nu, ou) = (uniq(nc), uniq(oc));
-                let exists = self.p.relationships.iter().any(|r| {
-                    (r.from_table == other.name && r.to_table == nt.name) || (r.from_table == nt.name && r.to_table == other.name)
-                });
-                if exists || add.iter().any(|r| r.from_table == other.name || r.to_table == other.name) {
-                    continue;
-                }
-                if nu && !ou {
-                    add.push(Relationship { from_table: other.name.clone(), from_col: oc.name.clone(), to_table: nt.name.clone(), to_col: nc.name.clone() });
-                } else if ou && !nu {
-                    add.push(Relationship { from_table: nt.name.clone(), from_col: nc.name.clone(), to_table: other.name.clone(), to_col: oc.name.clone() });
-                }
-            }
-        }
-        self.p.relationships.extend(add);
     }
 
     pub fn save(&mut self, as_new: bool) {
@@ -552,21 +437,8 @@ impl App {
         let Some(files) = rfd::FileDialog::new().add_filter("Data files", &["csv", "tsv", "txt"]).pick_files() else { return };
         let mut added = vec![];
         for f in files {
-            match crate::data::load_csv(&f) {
-                Ok(mut t) => {
-                    let base = t.name.clone();
-                    let mut i = 2;
-                    while self.p.table(&t.name).is_some() {
-                        t.name = format!("{base} {i}");
-                        i += 1;
-                    }
-                    let n = self.p.tables.len() as f32;
-                    t.pos = (60.0 + 230.0 * (n % 3.0), 60.0 + 200.0 * (n / 3.0).floor());
-                    let name = t.name.clone();
-                    self.p.tables.push(t);
-                    self.auto_relationships(&name);
-                    added.push(name);
-                }
+            match datadive_core::edit::add_csv(&mut self.p, &f) {
+                Ok(name) => added.push(name),
                 Err(e) => {
                     self.status = format!("{}: {e}", f.display());
                     return;
@@ -584,30 +456,13 @@ impl App {
 
     pub fn import_layout(&mut self) {
         let Some(path) = rfd::FileDialog::new().add_filter("Report files", &["pbix"]).pick_file() else { return };
-        let mut next = self.p.next_id;
-        match crate::pbix::import(&path, &mut next) {
-            Ok(imp) => {
-                self.p.next_id = next;
-                let n = imp.pages.len();
-                let first = self.p.pages.len();
-                for mut pg in imp.pages {
-                    let mut name = pg.name.clone();
-                    let mut i = 2;
-                    while self.p.pages.iter().any(|p| p.name == name) {
-                        name = format!("{} ({i})", pg.name);
-                        i += 1;
-                    }
-                    pg.name = name;
-                    self.p.pages.push(pg);
-                }
+        match datadive_core::edit::import_layout(&mut self.p, &path) {
+            Ok((first, msg)) => {
                 self.page = first;
                 self.view = View::Report;
                 self.selected = None;
                 self.dirty = true;
-                self.status = format!(
-                    "Imported {} pages with {} visuals ({} helper pages/decorations skipped). The data inside that file is not read - pick fields for each visual from your own tables.",
-                    n, imp.visuals, imp.skipped
-                );
+                self.status = msg;
             }
             Err(e) => self.status = e,
         }

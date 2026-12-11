@@ -11,3 +11,7 @@ Built with Rust and egui (eframe); Windows first, Linux and macOS use the same c
 - `datadive --screenshot out.png [--page N] [--view report|data|model] [--select N]` saves a picture of the window and exits.
 
 Build: `cargo build --release`
+
+Structure: `core/` (`datadive-core`) holds the model, CSV import, formula engine, `.pbix` import, number
+formats and a JSON interface for the native front ends (`dd_call`, see `docs/core-api.md`); `src/` is
+the egui app on top of it.

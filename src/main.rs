@@ -3,11 +3,9 @@
 
 mod app;
 mod charts;
-mod data;
-mod engine;
-mod model;
 mod panels;
-mod pbix;
+
+pub use datadive_core::{data, engine, model, pbix};
 
 use eframe::egui;
 

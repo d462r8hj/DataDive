@@ -664,7 +664,7 @@ impl<'a> Engine<'a> {
         for k in keys.iter().take(2000) {
             let mut row = k.clone();
             for (i, vf) in v.values.iter().enumerate() {
-                row.push(all[i].get(k).map(|x| crate::charts::fmt_num(*x, vf.fmt, &self.p.currency)).unwrap_or_default());
+                row.push(all[i].get(k).map(|x| crate::format::fmt_num(*x, vf.fmt, &self.p.currency)).unwrap_or_default());
             }
             d.rows.push(row);
         }

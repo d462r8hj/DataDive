@@ -743,12 +743,23 @@ name = "datadive"
 version = "0.1.0"
 dependencies = [
  "csv",
+ "datadive-core",
  "eframe",
  "image",
  "rfd",
  "serde",
  "serde_json",
  "winit",
+ "zip",
+]
+
+[[package]]
+name = "datadive-core"
+version = "0.1.0"
+dependencies = [
+ "csv",
+ "serde",
+ "serde_json",
  "zip",
 ]
 
