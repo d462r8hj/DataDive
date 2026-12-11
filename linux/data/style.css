@@ -1,0 +1,124 @@
+/* Generiert aus tokens/tokens.json von generator/generate.py. Nicht von Hand ändern. */
+/* Profil: DataDive (Akzent teal, Grundton slate, Titelschrift system), Erscheinung: light. */
+/* libadwaita lädt style.css, style-dark.css, style-hc.css und style-hc-dark.css automatisch aus dem
+   Ressourcen-Pfad der Anwendung (z. B. /org/example/App/). @define-color statt CSS-Variablen, damit es
+   auch mit GTK 4.14 / libadwaita 1.5 (Ubuntu 24.04, Distrobox auf dem Steam Deck) läuft. */
+
+@define-color ds_canvas #F8FAFC;
+@define-color ds_card #FFFFFF;
+@define-color ds_sidebar #F3F4F6;
+@define-color ds_hover #F1F5F9;
+@define-color ds_fill #E2E8F0;
+@define-color ds_border #E2E8F0;
+@define-color ds_text #0F172A;
+@define-color ds_text_secondary #4B5A70;
+@define-color ds_text_tertiary #64748B;
+@define-color ds_positive #047857;
+@define-color ds_negative #B91C1C;
+@define-color ds_warning #B45309;
+@define-color ds_neutral #64748B;
+@define-color ds_positive_soft #ECFDF5;
+@define-color ds_negative_soft #FEF2F2;
+@define-color ds_warning_soft #FFFBEB;
+@define-color ds_accent #0F766E;
+@define-color ds_accent_strong #0F766E;
+@define-color ds_link #0F766E;
+@define-color ds_selection rgba(15, 118, 110, 0.129);
+@define-color ds_on_accent #FFFFFF;
+@define-color ds_chart_1 #2563EB;
+@define-color ds_chart_2 #0D9488;
+@define-color ds_chart_3 #C2410C;
+@define-color ds_chart_4 #7C3AED;
+@define-color ds_chart_5 #E11D48;
+@define-color ds_chart_6 #15803D;
+@define-color ds_chart_7 #0369A1;
+@define-color ds_chart_8 #64748B;
+
+/* Auf libadwaita abbilden. Wer dem System-Akzent folgen will, löscht die drei accent_*-Zeilen. */
+@define-color window_bg_color @ds_canvas;
+@define-color window_fg_color @ds_text;
+@define-color view_bg_color @ds_card;
+@define-color view_fg_color @ds_text;
+@define-color card_bg_color @ds_card;
+@define-color card_fg_color @ds_text;
+@define-color sidebar_bg_color @ds_sidebar;
+@define-color sidebar_fg_color @ds_text;
+@define-color headerbar_bg_color @ds_canvas;
+@define-color headerbar_fg_color @ds_text;
+@define-color popover_bg_color @ds_card;
+@define-color popover_fg_color @ds_text;
+@define-color dialog_bg_color @ds_canvas;
+@define-color dialog_fg_color @ds_text;
+@define-color accent_bg_color @ds_accent_strong;
+@define-color accent_fg_color @ds_on_accent;
+@define-color accent_color @ds_link;
+@define-color success_color @ds_positive;
+@define-color success_bg_color @ds_positive;
+@define-color warning_color @ds_warning;
+@define-color warning_bg_color @ds_warning;
+@define-color error_color @ds_negative;
+@define-color error_bg_color @ds_negative;
+@define-color destructive_color @ds_negative;
+@define-color destructive_bg_color @ds_negative;
+
+/* ---- Klassen (nur in style.css; gelten für alle Erscheinungen) ---- */
+
+/* Schriftstufen in pt (Basis 11 pt). Mit .numeric bzw. .ds-numeric gleich breite Ziffern. */
+.ds-large-title { font-size: 22pt; font-weight: 600; }
+.ds-title2 { font-size: 14pt; font-weight: 600; }
+.ds-title3 { font-size: 12.5pt; font-weight: 600; }
+.ds-headline { font-size: 11pt; font-weight: 600; }
+.ds-body { font-size: 11pt; font-weight: 400; }
+.ds-callout { font-size: 10pt; font-weight: 400; }
+.ds-subheadline { font-size: 9.5pt; font-weight: 400; }
+.ds-caption { font-size: 9pt; font-weight: 400; }
+.ds-numeric { font-feature-settings: "tnum"; }
+
+/* Textfarben */
+.ds-text { color: @ds_text; }
+.ds-text-secondary { color: @ds_text_secondary; }
+.ds-text-tertiary { color: @ds_text_tertiary; }
+.ds-positive { color: @ds_positive; }
+.ds-negative { color: @ds_negative; }
+.ds-warning { color: @ds_warning; }
+.ds-neutral { color: @ds_neutral; }
+.ds-link { color: @ds_link; }
+
+/* Badges: Text und Fläche gemeinsam, Bedeutung zusätzlich über Text oder Symbol */
+.ds-badge-positive { color: @ds_positive; background-color: @ds_positive_soft; border-radius: 6px; padding: 1px 6px; }
+.ds-badge-negative { color: @ds_negative; background-color: @ds_negative_soft; border-radius: 6px; padding: 1px 6px; }
+.ds-badge-warning { color: @ds_warning; background-color: @ds_warning_soft; border-radius: 6px; padding: 1px 6px; }
+
+/* Flacher Abschnitt (Hauptbereiche) und Karte (übrige Ansichten); keine Schatten, nie Karte in Karte */
+.ds-flat-section { padding: 8px 12px; }
+.ds-card { background-color: @ds_card; border: 1px solid @ds_border; border-radius: 12px; padding: 16px; box-shadow: none; }
+.ds-card.compact { padding: 12px; }
+.ds-inset { border-radius: 6px; }
+.ds-control { border-radius: 8px; }
+.ds-canvas { background-color: @ds_canvas; }
+.ds-sidebar { background-color: @ds_sidebar; }
+.ds-separator { background-color: @ds_border; min-height: 1px; min-width: 1px; }
+row.ds-row { min-height: 34px; }
+
+/* Auswahl in Listen */
+row:selected.ds-row, .ds-selected { background-color: @ds_selection; }
+
+/* Abstände (für Margins in Code/Blueprint), in px:
+   space.xxs = 2
+   space.xs = 4
+   space.sm = 8
+   space.md = 12
+   space.lg = 16
+   space.xl = 24
+   space.xxl = 32
+   sectionInset = 12
+   sectionPadding = 8
+   sectionSpacing = 4
+   cardGap = 4
+   cardSpacing = 8
+   cardPaddingCompact = 12
+   cardPadding = 16
+   blockSpacing = 16
+*/
+
+/* Symbole: Adwaita-Symbolnamen (icon-name), siehe out/TOKENS.md */

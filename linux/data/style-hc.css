@@ -1,0 +1,62 @@
+/* Generiert aus tokens/tokens.json von generator/generate.py. Nicht von Hand ändern. */
+/* Profil: DataDive (Akzent teal, Grundton slate, Titelschrift system), Erscheinung: lightHC. */
+/* libadwaita lädt style.css, style-dark.css, style-hc.css und style-hc-dark.css automatisch aus dem
+   Ressourcen-Pfad der Anwendung (z. B. /org/example/App/). @define-color statt CSS-Variablen, damit es
+   auch mit GTK 4.14 / libadwaita 1.5 (Ubuntu 24.04, Distrobox auf dem Steam Deck) läuft. */
+
+@define-color ds_canvas #F8FAFC;
+@define-color ds_card #FFFFFF;
+@define-color ds_sidebar #F3F4F6;
+@define-color ds_hover #F1F5F9;
+@define-color ds_fill #E2E8F0;
+@define-color ds_border #94A3B8;
+@define-color ds_text #000000;
+@define-color ds_text_secondary #1E293B;
+@define-color ds_text_tertiary #334155;
+@define-color ds_positive #065F46;
+@define-color ds_negative #991B1B;
+@define-color ds_warning #92400E;
+@define-color ds_neutral #334155;
+@define-color ds_positive_soft #D1FAE5;
+@define-color ds_negative_soft #FEE2E2;
+@define-color ds_warning_soft #FEF3C7;
+@define-color ds_accent #115E59;
+@define-color ds_accent_strong #115E59;
+@define-color ds_link #115E59;
+@define-color ds_selection rgba(17, 94, 89, 0.129);
+@define-color ds_on_accent #FFFFFF;
+@define-color ds_chart_1 #2563EB;
+@define-color ds_chart_2 #0D9488;
+@define-color ds_chart_3 #C2410C;
+@define-color ds_chart_4 #7C3AED;
+@define-color ds_chart_5 #E11D48;
+@define-color ds_chart_6 #15803D;
+@define-color ds_chart_7 #0369A1;
+@define-color ds_chart_8 #64748B;
+
+/* Auf libadwaita abbilden. Wer dem System-Akzent folgen will, löscht die drei accent_*-Zeilen. */
+@define-color window_bg_color @ds_canvas;
+@define-color window_fg_color @ds_text;
+@define-color view_bg_color @ds_card;
+@define-color view_fg_color @ds_text;
+@define-color card_bg_color @ds_card;
+@define-color card_fg_color @ds_text;
+@define-color sidebar_bg_color @ds_sidebar;
+@define-color sidebar_fg_color @ds_text;
+@define-color headerbar_bg_color @ds_canvas;
+@define-color headerbar_fg_color @ds_text;
+@define-color popover_bg_color @ds_card;
+@define-color popover_fg_color @ds_text;
+@define-color dialog_bg_color @ds_canvas;
+@define-color dialog_fg_color @ds_text;
+@define-color accent_bg_color @ds_accent_strong;
+@define-color accent_fg_color @ds_on_accent;
+@define-color accent_color @ds_link;
+@define-color success_color @ds_positive;
+@define-color success_bg_color @ds_positive;
+@define-color warning_color @ds_warning;
+@define-color warning_bg_color @ds_warning;
+@define-color error_color @ds_negative;
+@define-color error_bg_color @ds_negative;
+@define-color destructive_color @ds_negative;
+@define-color destructive_bg_color @ds_negative;

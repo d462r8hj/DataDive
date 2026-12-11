@@ -13,6 +13,7 @@ Built with Rust and egui (eframe); Windows first, Linux and macOS use the same c
 | Platform | Front end | Build |
 |---|---|---|
 | macOS | SwiftUI + Swift Charts (`macos/`) | `bash macos/build.sh` → `dist-mac/DataDive.app`, `dist-mac/DataDive.dmg` |
+| Linux | GTK 4 / libadwaita (`linux/`) | `cargo build -p datadive-gtk --release` (needs `gtk4` and `libadwaita` dev packages) |
 | all | egui (`src/`) | `cargo build --release` |
 
 The Mac app has the same test mode: `DataDive.app/Contents/MacOS/DataDive --screenshot out.png` with
