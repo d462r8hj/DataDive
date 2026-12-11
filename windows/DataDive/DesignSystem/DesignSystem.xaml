@@ -1,0 +1,350 @@
+<!-- Generiert aus tokens/tokens.json von generator/generate.py. Nicht von Hand ändern. -->
+<!-- Profil: DataDive (Akzent teal, Grundton slate, Titelschrift system).
+     Einbinden in App.xaml nach XamlControlsResources:
+     <ResourceDictionary Source="ms-appx:///DesignSystem/DesignSystem.xaml" />
+     Kontrastdesigns von Windows (HighContrast) nutzen bewusst die Systemfarben. -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="DsCanvasColor">#FFF8FAFC</Color>
+            <SolidColorBrush x:Key="DsCanvasBrush" Color="#FFF8FAFC" />
+            <Color x:Key="DsCardColor">#FFFFFFFF</Color>
+            <SolidColorBrush x:Key="DsCardBrush" Color="#FFFFFFFF" />
+            <Color x:Key="DsSidebarColor">#FFF3F4F6</Color>
+            <SolidColorBrush x:Key="DsSidebarBrush" Color="#FFF3F4F6" />
+            <Color x:Key="DsHoverColor">#FFF1F5F9</Color>
+            <SolidColorBrush x:Key="DsHoverBrush" Color="#FFF1F5F9" />
+            <Color x:Key="DsFillColor">#FFE2E8F0</Color>
+            <SolidColorBrush x:Key="DsFillBrush" Color="#FFE2E8F0" />
+            <Color x:Key="DsBorderColor">#FFE2E8F0</Color>
+            <SolidColorBrush x:Key="DsBorderBrush" Color="#FFE2E8F0" />
+            <Color x:Key="DsTextColor">#FF0F172A</Color>
+            <SolidColorBrush x:Key="DsTextBrush" Color="#FF0F172A" />
+            <Color x:Key="DsTextSecondaryColor">#FF4B5A70</Color>
+            <SolidColorBrush x:Key="DsTextSecondaryBrush" Color="#FF4B5A70" />
+            <Color x:Key="DsTextTertiaryColor">#FF64748B</Color>
+            <SolidColorBrush x:Key="DsTextTertiaryBrush" Color="#FF64748B" />
+            <Color x:Key="DsPositiveColor">#FF047857</Color>
+            <SolidColorBrush x:Key="DsPositiveBrush" Color="#FF047857" />
+            <Color x:Key="DsNegativeColor">#FFB91C1C</Color>
+            <SolidColorBrush x:Key="DsNegativeBrush" Color="#FFB91C1C" />
+            <Color x:Key="DsWarningColor">#FFB45309</Color>
+            <SolidColorBrush x:Key="DsWarningBrush" Color="#FFB45309" />
+            <Color x:Key="DsNeutralColor">#FF64748B</Color>
+            <SolidColorBrush x:Key="DsNeutralBrush" Color="#FF64748B" />
+            <Color x:Key="DsPositiveSoftColor">#FFECFDF5</Color>
+            <SolidColorBrush x:Key="DsPositiveSoftBrush" Color="#FFECFDF5" />
+            <Color x:Key="DsNegativeSoftColor">#FFFEF2F2</Color>
+            <SolidColorBrush x:Key="DsNegativeSoftBrush" Color="#FFFEF2F2" />
+            <Color x:Key="DsWarningSoftColor">#FFFFFBEB</Color>
+            <SolidColorBrush x:Key="DsWarningSoftBrush" Color="#FFFFFBEB" />
+            <Color x:Key="DsAccentColor">#FF0F766E</Color>
+            <SolidColorBrush x:Key="DsAccentBrush" Color="#FF0F766E" />
+            <Color x:Key="DsAccentStrongColor">#FF0F766E</Color>
+            <SolidColorBrush x:Key="DsAccentStrongBrush" Color="#FF0F766E" />
+            <Color x:Key="DsLinkColor">#FF0F766E</Color>
+            <SolidColorBrush x:Key="DsLinkBrush" Color="#FF0F766E" />
+            <Color x:Key="DsSelectionColor">#210F766E</Color>
+            <SolidColorBrush x:Key="DsSelectionBrush" Color="#210F766E" />
+            <Color x:Key="DsChart1Color">#FF2563EB</Color>
+            <SolidColorBrush x:Key="DsChart1Brush" Color="#FF2563EB" />
+            <Color x:Key="DsChart2Color">#FF0D9488</Color>
+            <SolidColorBrush x:Key="DsChart2Brush" Color="#FF0D9488" />
+            <Color x:Key="DsChart3Color">#FFC2410C</Color>
+            <SolidColorBrush x:Key="DsChart3Brush" Color="#FFC2410C" />
+            <Color x:Key="DsChart4Color">#FF7C3AED</Color>
+            <SolidColorBrush x:Key="DsChart4Brush" Color="#FF7C3AED" />
+            <Color x:Key="DsChart5Color">#FFE11D48</Color>
+            <SolidColorBrush x:Key="DsChart5Brush" Color="#FFE11D48" />
+            <Color x:Key="DsChart6Color">#FF15803D</Color>
+            <SolidColorBrush x:Key="DsChart6Brush" Color="#FF15803D" />
+            <Color x:Key="DsChart7Color">#FF0369A1</Color>
+            <SolidColorBrush x:Key="DsChart7Brush" Color="#FF0369A1" />
+            <Color x:Key="DsChart8Color">#FF64748B</Color>
+            <SolidColorBrush x:Key="DsChart8Brush" Color="#FF64748B" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <Color x:Key="DsCanvasColor">#FF0F172A</Color>
+            <SolidColorBrush x:Key="DsCanvasBrush" Color="#FF0F172A" />
+            <Color x:Key="DsCardColor">#FF1E293B</Color>
+            <SolidColorBrush x:Key="DsCardBrush" Color="#FF1E293B" />
+            <Color x:Key="DsSidebarColor">#FF0B1220</Color>
+            <SolidColorBrush x:Key="DsSidebarBrush" Color="#FF0B1220" />
+            <Color x:Key="DsHoverColor">#FF273449</Color>
+            <SolidColorBrush x:Key="DsHoverBrush" Color="#FF273449" />
+            <Color x:Key="DsFillColor">#FF334155</Color>
+            <SolidColorBrush x:Key="DsFillBrush" Color="#FF334155" />
+            <Color x:Key="DsBorderColor">#FF334155</Color>
+            <SolidColorBrush x:Key="DsBorderBrush" Color="#FF334155" />
+            <Color x:Key="DsTextColor">#FFF1F5F9</Color>
+            <SolidColorBrush x:Key="DsTextBrush" Color="#FFF1F5F9" />
+            <Color x:Key="DsTextSecondaryColor">#FFA3B1C4</Color>
+            <SolidColorBrush x:Key="DsTextSecondaryBrush" Color="#FFA3B1C4" />
+            <Color x:Key="DsTextTertiaryColor">#FF8494AA</Color>
+            <SolidColorBrush x:Key="DsTextTertiaryBrush" Color="#FF8494AA" />
+            <Color x:Key="DsPositiveColor">#FF34D399</Color>
+            <SolidColorBrush x:Key="DsPositiveBrush" Color="#FF34D399" />
+            <Color x:Key="DsNegativeColor">#FFF87171</Color>
+            <SolidColorBrush x:Key="DsNegativeBrush" Color="#FFF87171" />
+            <Color x:Key="DsWarningColor">#FFF59E0B</Color>
+            <SolidColorBrush x:Key="DsWarningBrush" Color="#FFF59E0B" />
+            <Color x:Key="DsNeutralColor">#FF94A3B8</Color>
+            <SolidColorBrush x:Key="DsNeutralBrush" Color="#FF94A3B8" />
+            <Color x:Key="DsPositiveSoftColor">#FF064E3B</Color>
+            <SolidColorBrush x:Key="DsPositiveSoftBrush" Color="#FF064E3B" />
+            <Color x:Key="DsNegativeSoftColor">#FF5B1B1B</Color>
+            <SolidColorBrush x:Key="DsNegativeSoftBrush" Color="#FF5B1B1B" />
+            <Color x:Key="DsWarningSoftColor">#FF451A03</Color>
+            <SolidColorBrush x:Key="DsWarningSoftBrush" Color="#FF451A03" />
+            <Color x:Key="DsAccentColor">#FF2DD4BF</Color>
+            <SolidColorBrush x:Key="DsAccentBrush" Color="#FF2DD4BF" />
+            <Color x:Key="DsAccentStrongColor">#FF0F766E</Color>
+            <SolidColorBrush x:Key="DsAccentStrongBrush" Color="#FF0F766E" />
+            <Color x:Key="DsLinkColor">#FF5EEAD4</Color>
+            <SolidColorBrush x:Key="DsLinkBrush" Color="#FF5EEAD4" />
+            <Color x:Key="DsSelectionColor">#472DD4BF</Color>
+            <SolidColorBrush x:Key="DsSelectionBrush" Color="#472DD4BF" />
+            <Color x:Key="DsChart1Color">#FF60A5FA</Color>
+            <SolidColorBrush x:Key="DsChart1Brush" Color="#FF60A5FA" />
+            <Color x:Key="DsChart2Color">#FF2DD4BF</Color>
+            <SolidColorBrush x:Key="DsChart2Brush" Color="#FF2DD4BF" />
+            <Color x:Key="DsChart3Color">#FFFBBF24</Color>
+            <SolidColorBrush x:Key="DsChart3Brush" Color="#FFFBBF24" />
+            <Color x:Key="DsChart4Color">#FFA78BFA</Color>
+            <SolidColorBrush x:Key="DsChart4Brush" Color="#FFA78BFA" />
+            <Color x:Key="DsChart5Color">#FFFB7185</Color>
+            <SolidColorBrush x:Key="DsChart5Brush" Color="#FFFB7185" />
+            <Color x:Key="DsChart6Color">#FF4ADE80</Color>
+            <SolidColorBrush x:Key="DsChart6Brush" Color="#FF4ADE80" />
+            <Color x:Key="DsChart7Color">#FF38BDF8</Color>
+            <SolidColorBrush x:Key="DsChart7Brush" Color="#FF38BDF8" />
+            <Color x:Key="DsChart8Color">#FF94A3B8</Color>
+            <SolidColorBrush x:Key="DsChart8Brush" Color="#FF94A3B8" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <StaticResource x:Key="DsCanvasColor" ResourceKey="SystemColorWindowColor" />
+            <SolidColorBrush x:Key="DsCanvasBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <StaticResource x:Key="DsCardColor" ResourceKey="SystemColorWindowColor" />
+            <SolidColorBrush x:Key="DsCardBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <StaticResource x:Key="DsSidebarColor" ResourceKey="SystemColorWindowColor" />
+            <SolidColorBrush x:Key="DsSidebarBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <StaticResource x:Key="DsHoverColor" ResourceKey="SystemColorHighlightColor" />
+            <SolidColorBrush x:Key="DsHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <StaticResource x:Key="DsFillColor" ResourceKey="SystemColorButtonFaceColor" />
+            <SolidColorBrush x:Key="DsFillBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <StaticResource x:Key="DsBorderColor" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsTextColor" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsTextSecondaryColor" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsTextSecondaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsTextTertiaryColor" ResourceKey="SystemColorGrayTextColor" />
+            <SolidColorBrush x:Key="DsTextTertiaryBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <StaticResource x:Key="DsPositiveColor" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsPositiveBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsNegativeColor" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsNegativeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsWarningColor" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsWarningBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsNeutralColor" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsNeutralBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsPositiveSoftColor" ResourceKey="SystemColorWindowColor" />
+            <SolidColorBrush x:Key="DsPositiveSoftBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <StaticResource x:Key="DsNegativeSoftColor" ResourceKey="SystemColorWindowColor" />
+            <SolidColorBrush x:Key="DsNegativeSoftBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <StaticResource x:Key="DsWarningSoftColor" ResourceKey="SystemColorWindowColor" />
+            <SolidColorBrush x:Key="DsWarningSoftBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <StaticResource x:Key="DsAccentColor" ResourceKey="SystemColorHighlightColor" />
+            <SolidColorBrush x:Key="DsAccentBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <StaticResource x:Key="DsAccentStrongColor" ResourceKey="SystemColorHighlightColor" />
+            <SolidColorBrush x:Key="DsAccentStrongBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <StaticResource x:Key="DsLinkColor" ResourceKey="SystemColorHotlightColor" />
+            <SolidColorBrush x:Key="DsLinkBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <StaticResource x:Key="DsSelectionColor" ResourceKey="SystemColorHighlightColor" />
+            <SolidColorBrush x:Key="DsSelectionBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <StaticResource x:Key="DsChart1Color" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsChart1Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsChart2Color" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsChart2Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsChart3Color" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsChart3Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsChart4Color" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsChart4Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsChart5Color" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsChart5Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsChart6Color" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsChart6Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsChart7Color" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsChart7Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <StaticResource x:Key="DsChart8Color" ResourceKey="SystemColorWindowTextColor" />
+            <SolidColorBrush x:Key="DsChart8Brush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <Color x:Key="DsOnAccentColor">#FFFFFFFF</Color>
+    <SolidColorBrush x:Key="DsOnAccentBrush" Color="#FFFFFFFF" />
+
+    <!-- Schriftstufen (Fluent-Typrampe, epx). Ziffern in Spalten: tabellarische Ziffern (Typography.NumeralAlignment="Tabular", wo verfügbar). -->
+    <x:Double x:Key="DsLargeTitleFontSize">28</x:Double>
+    <Style x:Key="DsLargeTitleTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <x:Double x:Key="DsTitle2FontSize">20</x:Double>
+    <Style x:Key="DsTitle2TextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <x:Double x:Key="DsTitle3FontSize">18</x:Double>
+    <Style x:Key="DsTitle3TextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <x:Double x:Key="DsHeadlineFontSize">14</x:Double>
+    <Style x:Key="DsHeadlineTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <x:Double x:Key="DsBodyFontSize">14</x:Double>
+    <Style x:Key="DsBodyTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <x:Double x:Key="DsCalloutFontSize">13</x:Double>
+    <Style x:Key="DsCalloutTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <x:Double x:Key="DsSubheadlineFontSize">12</x:Double>
+    <Style x:Key="DsSubheadlineTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <x:Double x:Key="DsCaptionFontSize">12</x:Double>
+    <Style x:Key="DsCaptionTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- Abstände -->
+    <x:Double x:Key="DsSpaceXxs">2</x:Double>
+    <x:Double x:Key="DsSpaceXs">4</x:Double>
+    <x:Double x:Key="DsSpaceSm">8</x:Double>
+    <x:Double x:Key="DsSpaceMd">12</x:Double>
+    <x:Double x:Key="DsSpaceLg">16</x:Double>
+    <x:Double x:Key="DsSpaceXl">24</x:Double>
+    <x:Double x:Key="DsSpaceXxl">32</x:Double>
+    <x:Double x:Key="DsSectionInset">12</x:Double>
+    <x:Double x:Key="DsSectionPadding">8</x:Double>
+    <x:Double x:Key="DsSectionSpacing">4</x:Double>
+    <x:Double x:Key="DsCardGap">4</x:Double>
+    <x:Double x:Key="DsCardSpacing">8</x:Double>
+    <x:Double x:Key="DsCardPaddingCompact">12</x:Double>
+    <x:Double x:Key="DsCardPadding">16</x:Double>
+    <x:Double x:Key="DsBlockSpacing">16</x:Double>
+    <Thickness x:Key="DsSectionThickness">12,8,12,8</Thickness>
+    <Thickness x:Key="DsCardThickness">16</Thickness>
+    <Thickness x:Key="DsCardCompactThickness">12</Thickness>
+    <x:Double x:Key="DsHairline">1</x:Double>
+    <x:Double x:Key="DsRowMin">34</x:Double>
+    <x:Double x:Key="DsTouchMin">44</x:Double>
+    <x:Double x:Key="DsIconSmall">12</x:Double>
+    <x:Double x:Key="DsIcon">16</x:Double>
+    <x:Double x:Key="DsIconLarge">20</x:Double>
+
+    <!-- Radien -->
+    <CornerRadius x:Key="DsRadiusInset">6</CornerRadius>
+    <CornerRadius x:Key="DsRadiusControl">8</CornerRadius>
+    <CornerRadius x:Key="DsRadiusCard">12</CornerRadius>
+    <CornerRadius x:Key="DsRadiusPill">999</CornerRadius>
+
+    <!-- Bewegung (ms); bei UISettings.AnimationsEnabled == false weglassen -->
+    <x:Double x:Key="DsMotionFastMs">150</x:Double>
+    <x:Double x:Key="DsMotionStandardMs">250</x:Double>
+
+    <!-- Karte: flach, Haarlinie, keine Schatten -->
+    <Style x:Key="DsCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource DsCardBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource DsBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <!-- Symbole (Segoe Fluent Icons). Verwendung: <FontIcon Glyph="{StaticResource DsIconAdd}" /> -->
+    <FontFamily x:Key="DsIconFontFamily">Segoe Fluent Icons,Segoe MDL2 Assets</FontFamily>
+    <x:String x:Key="DsIconAdd">&#xE710;</x:String>
+    <x:String x:Key="DsIconRemove">&#xE738;</x:String>
+    <x:String x:Key="DsIconDelete">&#xE74D;</x:String>
+    <x:String x:Key="DsIconEdit">&#xE70F;</x:String>
+    <x:String x:Key="DsIconSearch">&#xE721;</x:String>
+    <x:String x:Key="DsIconSettings">&#xE713;</x:String>
+    <x:String x:Key="DsIconFilter">&#xE71C;</x:String>
+    <x:String x:Key="DsIconSort">&#xE8CB;</x:String>
+    <x:String x:Key="DsIconShare">&#xE72D;</x:String>
+    <x:String x:Key="DsIconImport">&#xE8B5;</x:String>
+    <x:String x:Key="DsIconExport">&#xEDE1;</x:String>
+    <x:String x:Key="DsIconSync">&#xE895;</x:String>
+    <x:String x:Key="DsIconRefresh">&#xE72C;</x:String>
+    <x:String x:Key="DsIconInfo">&#xE946;</x:String>
+    <x:String x:Key="DsIconWarning">&#xE7BA;</x:String>
+    <x:String x:Key="DsIconError">&#xEA39;</x:String>
+    <x:String x:Key="DsIconSuccess">&#xE930;</x:String>
+    <x:String x:Key="DsIconCheck">&#xE73E;</x:String>
+    <x:String x:Key="DsIconClose">&#xE711;</x:String>
+    <x:String x:Key="DsIconBack">&#xE72B;</x:String>
+    <x:String x:Key="DsIconForward">&#xE72A;</x:String>
+    <x:String x:Key="DsIconDisclosure">&#xE76C;</x:String>
+    <x:String x:Key="DsIconExpand">&#xE70D;</x:String>
+    <x:String x:Key="DsIconCollapse">&#xE70E;</x:String>
+    <x:String x:Key="DsIconMore">&#xE712;</x:String>
+    <x:String x:Key="DsIconCalendar">&#xE787;</x:String>
+    <x:String x:Key="DsIconClock">&#xE917;</x:String>
+    <x:String x:Key="DsIconPerson">&#xE77B;</x:String>
+    <x:String x:Key="DsIconPeople">&#xE716;</x:String>
+    <x:String x:Key="DsIconHome">&#xE80F;</x:String>
+    <x:String x:Key="DsIconFolder">&#xE8B7;</x:String>
+    <x:String x:Key="DsIconOpen">&#xE8E5;</x:String>
+    <x:String x:Key="DsIconDocument">&#xE8A5;</x:String>
+    <x:String x:Key="DsIconSave">&#xE74E;</x:String>
+    <x:String x:Key="DsIconPrint">&#xE749;</x:String>
+    <x:String x:Key="DsIconCopy">&#xE8C8;</x:String>
+    <x:String x:Key="DsIconUndo">&#xE7A7;</x:String>
+    <x:String x:Key="DsIconRedo">&#xE7A6;</x:String>
+    <x:String x:Key="DsIconDownload">&#xE896;</x:String>
+    <x:String x:Key="DsIconUpload">&#xE898;</x:String>
+    <x:String x:Key="DsIconFavorite">&#xE734;</x:String>
+    <x:String x:Key="DsIconFavoriteFill">&#xE735;</x:String>
+    <x:String x:Key="DsIconLock">&#xE72E;</x:String>
+    <x:String x:Key="DsIconShow">&#xE890;</x:String>
+    <x:String x:Key="DsIconHide">&#xED1A;</x:String>
+    <x:String x:Key="DsIconSidebar">&#xE8A0;</x:String>
+    <!-- DsIconGrid: kein passendes Fluent-Symbol geprüft -->
+    <!-- DsIconList: kein passendes Fluent-Symbol geprüft -->
+    <x:String x:Key="DsIconLink">&#xE71B;</x:String>
+    <x:String x:Key="DsIconTag">&#xE8EC;</x:String>
+    <x:String x:Key="DsIconMail">&#xE715;</x:String>
+    <x:String x:Key="DsIconPhoto">&#xE91B;</x:String>
+    <x:String x:Key="DsIconCamera">&#xE722;</x:String>
+    <x:String x:Key="DsIconPhone">&#xE8EA;</x:String>
+    <x:String x:Key="DsIconLocation">&#xE707;</x:String>
+    <x:String x:Key="DsIconGlobe">&#xE774;</x:String>
+    <x:String x:Key="DsIconCloud">&#xE753;</x:String>
+    <x:String x:Key="DsIconLibrary">&#xE8F1;</x:String>
+    <x:String x:Key="DsIconChart">&#xE9D2;</x:String>
+    <x:String x:Key="DsIconChartLine">&#xE9D2;</x:String>
+    <x:String x:Key="DsIconBank">&#xE825;</x:String>
+    <x:String x:Key="DsIconHelp">&#xE897;</x:String>
+    <x:String x:Key="DsIconPlay">&#xE768;</x:String>
+    <x:String x:Key="DsIconPause">&#xE769;</x:String>
+</ResourceDictionary>

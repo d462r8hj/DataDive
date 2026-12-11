@@ -1,0 +1,83 @@
+<Window
+    x:Class="DataDive.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="DataDive">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root" AllowDrop="True" DragOver="Root_DragOver" Drop="Root_Drop">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- title bar: app name and report name -->
+        <Grid x:Name="AppTitleBar" Height="32">
+            <TextBlock x:Name="TitleText" Margin="16,0,0,0" Text="DataDive" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- menu bar and tools -->
+        <Grid Grid.Row="1" Padding="4,0,8,4" ColumnSpacing="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <MenuBar x:Name="Menu" />
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2">
+                <DropDownButton x:Name="AddVisualButton" ToolTipService.ToolTip="Add a visual" AutomationProperties.Name="Add a visual">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE710;" FontSize="14" />
+                        <TextBlock Text="Visual" />
+                    </StackPanel>
+                </DropDownButton>
+                <Button x:Name="GetDataButton" ToolTipService.ToolTip="Get data from CSV files (Ctrl+Shift+G)" AutomationProperties.Name="Get data">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE8B5;" FontSize="14" />
+                        <TextBlock Text="Get data" />
+                    </StackPanel>
+                </Button>
+                <AppBarSeparator />
+                <Button x:Name="UndoButton" ToolTipService.ToolTip="Undo (Ctrl+Z)" AutomationProperties.Name="Undo">
+                    <FontIcon Glyph="&#xE7A7;" FontSize="14" />
+                </Button>
+                <Button x:Name="RedoButton" ToolTipService.ToolTip="Redo (Ctrl+Y)" AutomationProperties.Name="Redo">
+                    <FontIcon Glyph="&#xE7A6;" FontSize="14" />
+                </Button>
+                <AppBarSeparator />
+                <ToggleButton x:Name="InspectorToggle" IsChecked="True" ToolTipService.ToolTip="Show or hide the inspector" AutomationProperties.Name="Inspector">
+                    <FontIcon Glyph="&#xE90C;" FontSize="14" />
+                </ToggleButton>
+            </StackPanel>
+        </Grid>
+
+        <NavigationView x:Name="Nav" Grid.Row="2" PaneDisplayMode="Left" IsBackButtonVisible="Collapsed"
+                        IsSettingsVisible="False" OpenPaneLength="240" IsPaneToggleButtonVisible="True"
+                        SelectionChanged="Nav_SelectionChanged">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition x:Name="InspectorColumn" Width="330" />
+                </Grid.ColumnDefinitions>
+                <ContentControl x:Name="Host" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsTabStop="False" />
+                <Border x:Name="InspectorHost" Grid.Column="1" BorderThickness="1,0,0,0"
+                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        Background="{ThemeResource LayerFillColorDefaultBrush}" />
+            </Grid>
+        </NavigationView>
+
+        <!-- short messages at the bottom -->
+        <Border x:Name="ToastBar" Grid.Row="2" Visibility="Collapsed" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                Margin="0,0,0,24" Padding="16,10" CornerRadius="8" MaxWidth="640"
+                Background="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}"
+                BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <FontIcon x:Name="ToastIcon" FontSize="16" VerticalAlignment="Center" />
+                <TextBlock x:Name="ToastText" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

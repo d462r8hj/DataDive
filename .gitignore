@@ -2,3 +2,5 @@ target/
 shots/
 dist-mac/
 macos/.build/
+windows/DataDive/bin/
+windows/DataDive/obj/

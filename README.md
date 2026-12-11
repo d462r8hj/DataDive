@@ -13,10 +13,11 @@ Built with Rust and egui (eframe); Windows first, Linux and macOS use the same c
 | Platform | Front end | Build |
 |---|---|---|
 | macOS | SwiftUI + Swift Charts (`macos/`) | `bash macos/build.sh` → `dist-mac/DataDive.app`, `dist-mac/DataDive.dmg` |
+| Windows | WinUI 3 (`windows/`) | `powershell -File windows\build.ps1` (core DLL + .NET 8 project; `-Publish` for a self-contained folder) |
 | Linux | GTK 4 / libadwaita (`linux/`) | `cargo build -p datadive-gtk --release` (needs `gtk4` and `libadwaita` dev packages) |
 | all | egui (`src/`) | `cargo build --release` |
 
-The Mac app has the same test mode: `DataDive.app/Contents/MacOS/DataDive --screenshot out.png` with
+The Mac, Windows and Linux apps have the same test mode: `<app> --screenshot out.png` with
 `DATADIVE_VIEW` (report, data, model, measure, fields), `DATADIVE_PAGE` and `DATADIVE_SELECT`.
 
 Structure: `core/` (`datadive-core`) holds the model, CSV import, formula engine, `.pbix` import, number
